@@ -8,15 +8,4 @@ abstract class NoticeRepository {
   Future<void> markAsUnread(String id);
 
   Future<int> markAllAsRead();
-
-  bool get failNextLoad;
-  set failNextLoad(bool value);
-
-  bool get failNextSave;
-  set failNextSave(bool value);
-
-  bool get emptyNextLoad;
-  set emptyNextLoad(bool value);
-
-  Future<void> resetLocalReadState();
 }

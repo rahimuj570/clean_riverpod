@@ -30,25 +30,4 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<int> markAllAsRead() {
     return _api.markAllAsRead();
   }
-
-  @override
-  bool get failNextLoad => _api.failNextLoad;
-
-  @override
-  set failNextLoad(bool value) => _api.failNextLoad = value;
-
-  @override
-  bool get failNextSave => _api.failNextSave;
-
-  @override
-  set failNextSave(bool value) => _api.failNextSave = value;
-
-  @override
-  bool get emptyNextLoad => _api.emptyNextLoad;
-
-  @override
-  set emptyNextLoad(bool value) => _api.emptyNextLoad = value;
-
-  @override
-  Future<void> resetLocalReadState() => _api.reset();
 }
