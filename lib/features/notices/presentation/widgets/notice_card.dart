@@ -50,7 +50,9 @@ class NoticeCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                isUnread ? Icons.mark_email_read_outlined : Icons.mark_email_unread_outlined,
+                isUnread
+                    ? Icons.mark_email_read_outlined
+                    : Icons.mark_email_unread_outlined,
                 color: Colors.white,
                 size: 20,
               ),
@@ -100,8 +102,9 @@ class NoticeCard extends StatelessWidget {
                               style: TextStyle(
                                 color: isUnread ? colors.ink : colors.mutedInk,
                                 fontSize: 15,
-                                fontWeight:
-                                    isUnread ? FontWeight.w700 : FontWeight.w500,
+                                fontWeight: isUnread
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
                                 height: 1.3,
                               ),
                             ),
@@ -176,10 +179,7 @@ class NoticeCard extends StatelessWidget {
 }
 
 class _CategoryIconBox extends StatelessWidget {
-  const _CategoryIconBox({
-    required this.category,
-    required this.isUnread,
-  });
+  const _CategoryIconBox({required this.category, required this.isUnread});
 
   final NoticeCategory category;
   final bool isUnread;
@@ -218,10 +218,7 @@ class _UnreadNewBadge extends StatelessWidget {
     final spacing = context.appSpacing;
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: spacing.sm,
-        vertical: 3,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: spacing.sm, vertical: 3),
       decoration: BoxDecoration(
         color: colors.primarySoft,
         borderRadius: BorderRadius.circular(spacing.chipRadius),
@@ -253,10 +250,7 @@ class _UnreadNewBadge extends StatelessWidget {
 }
 
 class _AttachmentChip extends StatelessWidget {
-  const _AttachmentChip({
-    required this.label,
-    required this.url,
-  });
+  const _AttachmentChip({required this.label, required this.url});
 
   final String label;
   final String url;
@@ -267,9 +261,9 @@ class _AttachmentChip extends StatelessWidget {
 
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('snackbar_link_failed'.tr())),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('snackbar_link_failed'.tr())));
     }
   }
 

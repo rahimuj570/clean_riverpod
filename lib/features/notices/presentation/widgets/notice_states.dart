@@ -130,10 +130,7 @@ class NoticeEmptyView extends StatelessWidget {
 }
 
 class NoticeErrorView extends StatelessWidget {
-  const NoticeErrorView({
-    super.key,
-    required this.onRetry,
-  });
+  const NoticeErrorView({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -183,10 +180,7 @@ class NoticeErrorView extends StatelessWidget {
               ),
             ),
             SizedBox(height: spacing.xl),
-            FilledButton(
-              onPressed: onRetry,
-              child: Text('action_retry'.tr()),
-            ),
+            FilledButton(onPressed: onRetry, child: Text('action_retry'.tr())),
           ],
         ),
       ),

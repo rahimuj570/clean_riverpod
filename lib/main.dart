@@ -17,9 +17,7 @@ Future<void> main() async {
       supportedLocales: const [Locale('en'), Locale('bn')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      child: const ProviderScope(
-        child: NoticeBoardApp(),
-      ),
+      child: const ProviderScope(child: NoticeBoardApp()),
     ),
   );
 }

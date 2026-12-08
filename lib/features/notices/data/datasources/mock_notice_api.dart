@@ -37,7 +37,9 @@ class MockNoticeApi {
   }
 
   /// GET /notices (or GET /notices?filter=unread)
-  Future<List<Map<String, dynamic>>> getNotices({bool unreadOnly = false}) async {
+  Future<List<Map<String, dynamic>>> getNotices({
+    bool unreadOnly = false,
+  }) async {
     await Future<void>.delayed(loadDelay);
     await _loadFromAssetIfNeeded();
 

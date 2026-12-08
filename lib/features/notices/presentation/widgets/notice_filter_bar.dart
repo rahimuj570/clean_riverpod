@@ -91,9 +91,7 @@ class _FilterChipItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? colors.primary : colors.cardSurface,
           borderRadius: BorderRadius.circular(spacing.chipRadius),
-          border: Border.all(
-            color: selected ? colors.primary : colors.border,
-          ),
+          border: Border.all(color: selected ? colors.primary : colors.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

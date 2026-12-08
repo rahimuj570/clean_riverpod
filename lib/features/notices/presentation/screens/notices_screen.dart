@@ -25,9 +25,16 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: spacing.lg,
         title: Row(
           children: [
-            Text('app_title'.tr()),
+            Flexible(
+              child: Text(
+                'app_title'.tr(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             if (state.status == NoticesStatus.loaded &&
                 state.unreadCount > 0) ...[
               SizedBox(width: spacing.sm),
@@ -55,6 +62,11 @@ class NoticesScreen extends ConsumerWidget {
         actions: [
           if (state.status == NoticesStatus.loaded && state.unreadCount > 0)
             TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(horizontal: spacing.sm),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
               onPressed: state.isMarkingAllRead
                   ? null
                   : () => _markAllRead(context, notifier),
@@ -62,11 +74,13 @@ class NoticesScreen extends ConsumerWidget {
                 'mark_all_read'.tr(),
                 style: TextStyle(
                   color: colors.primary,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
           IconButton(
+            visualDensity: VisualDensity.compact,
             tooltip: 'tooltip_language'.tr(),
             onPressed: () => context.setLocale(
               isBangla ? const Locale('en') : const Locale('bn'),
@@ -81,6 +95,7 @@ class NoticesScreen extends ConsumerWidget {
             ),
           ),
           IconButton(
+            visualDensity: VisualDensity.compact,
             tooltip: 'tooltip_theme'.tr(),
             onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
             icon: Icon(
@@ -88,6 +103,7 @@ class NoticesScreen extends ConsumerWidget {
               size: 20,
             ),
           ),
+          SizedBox(width: spacing.xs),
         ],
       ),
       body: Column(

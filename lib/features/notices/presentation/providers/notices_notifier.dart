@@ -7,6 +7,7 @@ import 'notices_state.dart';
 
 class NoticesNotifier extends Notifier<NoticesState> {
   NoticeRepository get _repo => sl<NoticeRepository>();
+  bool _isFetching = false;
 
   @override
   NoticesState build() {
@@ -15,6 +16,9 @@ class NoticesNotifier extends Notifier<NoticesState> {
   }
 
   Future<void> loadNotices({bool showLoading = true}) async {
+    if (_isFetching) return;
+    _isFetching = true;
+
     if (showLoading) {
       state = state.copyWith(status: NoticesStatus.loading);
     }
@@ -24,6 +28,8 @@ class NoticesNotifier extends Notifier<NoticesState> {
       state = state.copyWith(status: NoticesStatus.loaded, notices: notices);
     } catch (_) {
       state = state.copyWith(status: NoticesStatus.error);
+    } finally {
+      _isFetching = false;
     }
   }
 

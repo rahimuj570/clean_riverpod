@@ -28,15 +28,12 @@ class NoticesState {
     return switch (selectedFilter) {
       NoticeFilter.all => notices,
       NoticeFilter.unread => notices.where((n) => !n.isRead).toList(),
-      NoticeFilter.exams => notices
-          .where((n) => n.category == NoticeCategory.exams)
-          .toList(),
-      NoticeFilter.classes => notices
-          .where((n) => n.category == NoticeCategory.classes)
-          .toList(),
-      NoticeFilter.general => notices
-          .where((n) => n.category == NoticeCategory.general)
-          .toList(),
+      NoticeFilter.exams =>
+        notices.where((n) => n.category == NoticeCategory.exams).toList(),
+      NoticeFilter.classes =>
+        notices.where((n) => n.category == NoticeCategory.classes).toList(),
+      NoticeFilter.general =>
+        notices.where((n) => n.category == NoticeCategory.general).toList(),
     };
   }
 
